@@ -8,7 +8,7 @@ export const metadata = { title: 'Verify | The Yogaguru Institute', robots: { in
 export default async function Verify({ params }) {
   const { token } = await params;
   const doc = /^[a-f0-9]{32}$/.test(token) ? await (await getDb()).collection(DOCUMENTS).findOne({ token, sentAt: { $exists: true } }) : null;
-  if (!doc) return <main className="narrow"><h1>Not found</h1><p className="note bad">This code does not match any card issued by The Yogaguru Institute.</p></main>;
+  if (!doc) return <main className="narrow"><h1>Not found</h1><p className="note bad">This code does not match any certificate or ID card issued by The Yogaguru Institute.</p></main>;
   const card = doc.type === 'idCard';
   const expired = card && dayKey(doc.data.endDate) < today();
   return (
